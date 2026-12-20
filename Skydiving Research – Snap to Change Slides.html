@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skydiving Research – Snap to Change Slides</title>
+<meta name="claude:search" content="A slide presentation about skydiving research: history, freefall physics, gear, safety statistics and records. Slides advance when the viewer snaps their fingers, detected through the microphone, with arrow keys and buttons as backup. Dark sky-themed deck.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#0b1d3a;--bg2:#13335f;--fg:#f2f6ff;--mut:#a9bbd9;--acc:#ffb703;--card:rgba(255,255,255,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#e8f1ff;--bg2:#cfe2ff;--fg:#0b1d3a;--mut:#3d5580;--acc:#c46a00;--card:rgba(11,29,58,.07)}}
+:root[data-theme="light"]{--bg:#e8f1ff;--bg2:#cfe2ff;--fg:#0b1d3a;--mut:#3d5580;--acc:#c46a00;--card:rgba(11,29,58,.07)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+#bar{display:flex;gap:10px;align-items:center;padding:10px 14px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+#mic{background:var(--acc);color:#111;border:0;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer}
+#meter{flex:1;min-width:90px;height:8px;background:var(--card);border-radius:6px;overflow:hidden}
+#lvl{height:100%;width:0;background:var(--acc);transition:width .05s}
+#sens{width:90px}
+#stage{flex:1;position:relative;min-height:0}
+.slide{position:absolute;inset:0;padding:4vh 6vw;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px) scale(.98);transition:all .5s;pointer-events:none;overflow-y:auto}
+.slide.on{opacity:1;transform:none;pointer-events:auto}
+h1{font-size:clamp(30px,7vw,64px);margin:.1em 0;line-height:1.05}
+h2{font-size:clamp(24px,5vw,42px);margin:0 0 .5em;color:var(--acc)}
+p,li{font-size:clamp(16px,2.6vw,24px);line-height:1.45}
+.sub{color:var(--mut)}
+ul{padding-left:1.1em;margin:0}
+li{margin:.4em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.card{background:var(--card);border-radius:14px;padding:16px}
+.big{font-size:clamp(28px,6vw,52px);font-weight:800;color:var(--acc)}
+.card small{color:var(--mut);font-size:clamp(13px,2vw,17px)}
+#nav{display:flex;justify-content:space-between;align-items:center;padding:10px 14px}
+#nav button{background:var(--card);color:var(--fg);border:0;border-radius:10px;padding:10px 16px;font-size:16px;cursor:pointer}
+#dots{display:flex;gap:6px}
+#dots i{width:8px;height:8px;border-radius:50%;background:var(--mut);opacity:.4}
+#dots i.on{background:var(--acc);opacity:1}
+#flash{position:fixed;inset:0;background:var(--acc);opacity:0;pointer-events:none;transition:opacity .35s}
+#flash.f{opacity:.25;transition:none}
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="mic">🎤 Enable snap control</button>
+  <span id="status">Mic is off. Use ← → keys or buttons.</span>
+  <div id="meter"><div id="lvl"></div></div>
+  <label>Sensitivity <input id="sens" type="range" min="1" max="10" value="5"></label>
+</div>
+<div id="stage">
+  <section class="slide on">
+    <p class="sub">Research deck</p>
+    <h1>Skydiving: The Science of Falling with Style 🪂</h1>
+    <p class="sub">History, physics, gear and safety. Snap your fingers to begin.</p>
+  </section>
+  <section class="slide">
+    <h2>A short history</h2>
+    <ul>
+      <li>1797: André-Jacques Garnerin makes the first recorded parachute descent from a balloon.</li>
+      <li>1919: Leslie Irvin makes the first intentional free-fall jump with a manually deployed parachute.</li>
+      <li>1950s–60s: Skydiving becomes an organized sport with clubs and world championships.</li>
+      <li>Today: millions of jumps a year, including tandem, wingsuit and formation.</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <h2>Physics of freefall</h2>
+    <div class="grid">
+      <div class="card"><div class="big">~200 km/h</div><small>Terminal velocity, belly-to-earth</small></div>
+      <div class="card"><div class="big">300+ km/h</div><small>Head-down or tracking positions</small></div>
+      <div class="card"><div class="big">~12 s</div><small>Time to reach terminal speed</small></div>
+    </div>
+    <p class="sub">Terminal velocity is reached when air drag equals gravity. Body position changes drag, so skydivers steer their fall speed.</p>
+  </section>
+  <section class="slide">
+    <h2>Gear & safety systems</h2>
+    <ul>
+      <li>Main canopy plus a reserve parachute, packed separately.</li>
+      <li>Automatic Activation Device (AAD) fires the reserve if the jumper is still falling too low.</li>
+      <li>Altimeter, helmet, goggles and a jumpsuit.</li>
+      <li>Typical main deployment is around 1,000–1,500 m above ground.</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <h2>Safety by the numbers</h2>
+    <div class="grid">
+      <div class="card"><div class="big">~3 million</div><small>US jumps per year (approx.)</small></div>
+      <div class="card"><div class="big">&lt; 0.5</div><small>Fatalities per 100,000 jumps (approx., recent US data)</small></div>
+    </div>
+    <p class="sub">Most incidents come from canopy handling and landing decisions, not parachute failure. Figures are approximate and vary by year and source.</p>
+  </section>
+  <section class="slide">
+    <h2>Record-breaking jumps</h2>
+    <ul>
+      <li>2012: Felix Baumgartner jumps from about 39 km and reaches roughly 1,357 km/h, faster than the speed of sound.</li>
+      <li>2014: Alan Eustace jumps from about 41 km.</li>
+      <li>Wingsuit flying lets jumpers glide horizontally for minutes.</li>
+    </ul>
+  </section>
+  <section class="slide">
+    <h2>Key takeaways</h2>
+    <ul>
+      <li>Skydiving is physics-driven: drag, gravity and body position.</li>
+      <li>Redundant equipment and training make it far safer than it looks.</li>
+      <li>Always jump with a certified instructor or a licensed drop zone.</li>
+    </ul>
+    <p class="sub">Thank you! 👏 Snap again to loop back to the start.</p>
+  </section>
+</div>
+<div id="nav">
+  <button id="prev">← Back</button>
+  <div id="dots"></div>
+  <button id="next">Next →</button>
+</div>
+<div id="flash"></div>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,dots=document.getElementById('dots');
+  slides.forEach(function(){dots.appendChild(document.createElement('i'))});
+  function show(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});
+  }
+  show(0);
+  document.getElementById('next').onclick=function(){show(i+1)};
+  document.getElementById('prev').onclick=function(){show(i-1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' ')show(i+1);
+    if(e.key==='ArrowLeft')show(i-1);
+  });
+
+  var status=document.getElementById('status'),lvl=document.getElementById('lvl'),
+      flash=document.getElementById('flash'),sens=document.getElementById('sens'),
+      btn=document.getElementById('mic'),on=false,ctx,stream;
+  btn.onclick=function(){ if(on){stop()}else{start()} };
+
+  function stop(){
+    on=false;btn.textContent='🎤 Enable snap control';status.textContent='Mic is off. Use ← → keys or buttons.';
+    try{stream.getTracks().forEach(function(t){t.stop()});ctx.close()}catch(e){}
+  }
+  function start(){
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='Mic not available here. Use ← → keys or buttons.';return}
+    navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
+    .then(function(s){
+      stream=s;ctx=new (window.AudioContext||window.webkitAudioContext)();
+      var src=ctx.createMediaStreamSource(s),hp=ctx.createBiquadFilter();
+      hp.type='highpass';hp.frequency.value=2000;
+      var an=ctx.createAnalyser();an.fftSize=512;
+      src.connect(hp);hp.connect(an);
+      var buf=new Float32Array(an.fftSize),base=0.01,last=0;on=true;
+      btn.textContent='🔇 Disable mic';status.textContent='Listening… snap your fingers!';
+      (function loop(){
+        if(!on)return;
+        an.getFloatTimeDomainData(buf);
+        var peak=0;for(var k=0;k<buf.length;k++){var a=Math.abs(buf[k]);if(a>peak)peak=a}
+        lvl.style.width=Math.min(100,peak*300)+'%';
+        var mult=7-Number(sens.value)*0.5; /* higher sensitivity = lower ratio */
+        var minAbs=0.12-Number(sens.value)*0.009;
+        var now=performance.now();
+        if(peak>minAbs&&peak>base*mult&&now-last>700){
+          last=now;flash.className='f';setTimeout(function(){flash.className=''},30);show(i+1);
+        }
+        base=base*0.97+peak*0.03;
+        requestAnimationFrame(loop);
+      })();
+    }).catch(function(){status.textContent='Mic blocked. Allow it in the browser, or use ← → keys or buttons.'});
+  }
+})();
+</script>
+</body>
+</html>
